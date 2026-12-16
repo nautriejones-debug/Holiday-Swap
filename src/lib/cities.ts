@@ -1,4 +1,5 @@
 // The Season Swap serves all of Fulton County, Georgia.
+// Adding a city? Also add it to the listings_city_ok check in a new supabase/ step.
 export const CITIES = [
   "Alpharetta",
   "Atlanta",
