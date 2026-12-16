@@ -47,14 +47,11 @@ export default async function MyListingsPage() {
           </ul>
         </>
       )}
-      <form action="/auth/signout" method="post" className="mt-10 border-t border-line pt-6 text-center">
-        <p className="text-sm text-muted">
-          Signed in as {member.profile?.first_name || "neighbor"} · {member.profile?.city}
-        </p>
-        <button className="mt-3 rounded-full px-5 py-2.5 font-bold text-ink ring-1 ring-line hover:bg-cream-dark">
-          Log out
-        </button>
-      </form>
+      <p className="mt-10 border-t border-line pt-6 text-center">
+        <Link href="/account" className="font-bold text-coral underline underline-offset-2">
+          My profile and log out
+        </Link>
+      </p>
     </main>
   );
 }

@@ -71,7 +71,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
           <p className="whitespace-pre-line text-base leading-relaxed text-ink-soft">{listing.description}</p>
         )}
 
-        <div className="flex items-center gap-3 rounded-3xl bg-white p-4 ring-1 ring-line">
+        <Link href={`/neighbors/${listing.seller_id}`} className="flex items-center gap-3 rounded-3xl bg-white p-4 ring-1 ring-line hover:bg-cream">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold font-extrabold text-night" aria-hidden="true">
             {sellerName.charAt(0).toUpperCase()}
           </span>
@@ -81,7 +81,8 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
             </p>
             {listing.seller?.phone_verified && <p className="text-sm font-bold text-green-800">✓ Verified neighbor</p>}
           </div>
-        </div>
+          <span className="ml-auto text-sm font-bold text-coral">See profile ›</span>
+        </Link>
 
         <p className="text-ink-soft">
           Pickup near <strong className="text-ink">{listing.pickup_area}</strong>, {listing.city}
