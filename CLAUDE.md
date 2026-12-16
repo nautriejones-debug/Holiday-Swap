@@ -46,7 +46,8 @@ hand (Supabase SQL Editor, Vercel settings) must be spelled out click by click.
 4. **SQL files are safe to re-run** (`if not exists`, `drop policy if exists`, `create or replace`)
    and start with a plain-English comment saying what the step does and how to run it.
 5. **Phone-first UI:** single column, `max-w-md` forms, 16px inputs (`text-base`) so iPhones don't
-   zoom, big tap targets, red-700 accent, stone neutrals.
+   zoom, big tap targets. Festive palette from `globals.css`: `night` navy, `gold`, `coral` accent,
+   `cream` background, `ink`/`muted`/`line` neutrals. Fredoka for headings, Nunito for text.
 6. **Copy is friendly and plain.** Short sentences, no jargon, "neighbor" tone.
 7. Comments explain *why* in plain language, matching the existing style.
 
