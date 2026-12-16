@@ -21,13 +21,14 @@ export function friendlyError(message: string | undefined): string {
     return "You don't have permission to do that. Make sure your phone is verified, then try again.";
   if (m.includes("exceeded the maximum allowed size") || m.includes("payload too large"))
     return "That photo is too big. Please try a different one.";
-  if (m.includes("not-an-image") || m.includes("could-not-process") || m.includes("mime type"))
+  if (m.includes("not-an-image") || m.includes("could-not-process") || m.includes("mime type") || m.includes("decode"))
     return "We couldn't use that photo. Please pick a JPG or PNG picture.";
   if (m.includes("violates check constraint"))
     return "Something in the form isn't quite right. Check each field and try again.";
   if (m.includes("fetch") || m.includes("network"))
     return "Couldn't reach the server. Check your connection and try again.";
-  return message || "Something went wrong. Please try again.";
+  // Never show raw technical text to members.
+  return "Something went wrong. Please try again.";
 }
 
 // Errors from asking Supabase to text a verification code.

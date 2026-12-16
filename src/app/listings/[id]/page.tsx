@@ -7,9 +7,16 @@ import { category, formatPrice, LISTING_COLUMNS, photoUrl, STATUSES, timeAgo, ty
 import { NotConfigured } from "@/components/ui";
 import SellerControls from "./SellerControls";
 
-export const metadata = { title: "Item · The Season Swap" };
-
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Puts the item's name in the browser tab. Only members can read listings, so others see the default.
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  if (!isSupabaseConfigured || !UUID.test(id)) return { title: "Item · The Season Swap" };
+  const supabase = await createClient();
+  const { data } = await supabase.from("listings").select("title").eq("id", id).maybeSingle();
+  return { title: `${data?.title ?? "Item"} · The Season Swap` };
+}
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
   if (!isSupabaseConfigured) return <NotConfigured />;

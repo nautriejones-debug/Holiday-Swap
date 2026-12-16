@@ -40,10 +40,14 @@ export default function ListingForm({
   );
 
   function onPick(e: React.ChangeEvent<HTMLInputElement>) {
-    const picked = Array.from(e.target.files ?? []).filter((f) => f.type.startsWith("image/"));
+    const all = Array.from(e.target.files ?? []);
+    const picked = all.filter((f) => f.type.startsWith("image/"));
     e.target.value = "";
+    setError(null);
     const room = MAX_PHOTOS - photos.length;
-    if (picked.length > room) setError(`You can add up to ${MAX_PHOTOS} photos.`);
+    if (picked.length < all.length)
+      setError("We couldn't use one of those photos. Please pick a JPG or PNG picture.");
+    else if (picked.length > room) setError(`You can add up to ${MAX_PHOTOS} photos.`);
     setPhotos((prev) => [
       ...prev,
       ...picked.slice(0, room).map((file) => ({

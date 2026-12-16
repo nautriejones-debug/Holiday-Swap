@@ -18,6 +18,20 @@ as $$
   );
 $$;
 
+-- True when every photo path is one this seller uploaded: "<their id>/<random id>.jpg".
+-- Stops anyone from reusing another seller's pictures or saving odd links.
+create or replace function public.listing_photos_ok(seller uuid, paths text[])
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select coalesce(bool_and(
+    p ~ ('^' || seller::text || '/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.jpg$')
+  ), false)
+  from unnest(paths) as p;
+$$;
+
 -- One row per item. No phone numbers, emails or home addresses: pickup is a general public spot.
 create table if not exists public.listings (
   id uuid primary key default gen_random_uuid(),
@@ -70,6 +84,18 @@ create policy "Sellers can delete their listings"
   on public.listings for delete
   to authenticated
   using ((select auth.uid()) = seller_id);
+
+-- Extra checks, added here so they also apply to a table created by an earlier run of this file.
+-- City must be one of ours (keep in step with src/lib/cities.ts), so nobody can type an address there.
+alter table public.listings drop constraint if exists listings_city_ok;
+alter table public.listings add constraint listings_city_ok check (city in (
+  'Alpharetta', 'Atlanta', 'Chattahoochee Hills', 'College Park', 'East Point', 'Fairburn',
+  'Hapeville', 'Johns Creek', 'Milton', 'Mountain Park', 'Palmetto', 'Roswell', 'Sandy Springs',
+  'South Fulton', 'Union City'
+));
+alter table public.listings drop constraint if exists listings_photos_ok;
+alter table public.listings add constraint listings_photos_ok
+  check (public.listing_photos_ok(seller_id, photos));
 
 -- Which columns members may fill in or change. seller_id, created_at and updated_at are
 -- set by the system, so nobody can post as someone else or backdate a listing.
