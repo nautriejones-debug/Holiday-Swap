@@ -1,17 +1,30 @@
 @import "tailwindcss";
 
-:root {
-  --background: #fffaf3;
-  --foreground: #1f2937;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+/* Holiday Swap look ("Playful & festive"): night-sky navy, gold and coral on warm cream.
+   Fonts are loaded in layout.tsx: Fredoka for headings, Nunito for everything else. */
+@theme {
+  --color-night: #1d1b3a;
+  --color-gold: #f5b82e;
+  --color-coral: #c2410c;
+  --color-coral-dark: #9a3412;
+  --color-cream: #fffbf3;
+  --color-cream-dark: #f6efe2;
+  --color-ink: #1d1b3a;
+  --color-ink-soft: #3d3a5c;
+  --color-muted: #5c5878;
+  --color-line: #e4ded2;
+  --font-sans: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fredoka", "Nunito", system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }

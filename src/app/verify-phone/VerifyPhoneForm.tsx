@@ -89,7 +89,7 @@ export default function VerifyPhoneForm() {
 
   return (
     <form onSubmit={onVerify} className="space-y-4">
-      <p className="text-stone-700">
+      <p className="text-ink-soft">
         We sent a code to <strong>{formatUsPhone(phone)}</strong>.
       </p>
       <Field label="6-digit code">

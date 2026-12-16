@@ -5,29 +5,29 @@ export default async function SiteHeader() {
   const member = await getMember();
 
   return (
-    <header className="border-b border-stone-200 bg-white/80">
+    <header className="bg-night">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="text-lg font-bold text-red-700">
-          Holiday Swap
+        <Link href="/" className="font-display text-2xl font-bold text-white">
+          Holiday <span className="text-gold">Swap</span>
         </Link>
         <nav className="flex items-center gap-2 text-sm">
           {member ? (
             <>
-              <span className="hidden text-stone-600 sm:inline">
+              <span className="hidden text-white/80 sm:inline">
                 Hi, {member.profile?.first_name || "neighbor"}
               </span>
               <form action="/auth/signout" method="post">
-                <button className="rounded-lg px-3 py-2 font-semibold text-stone-700 hover:bg-stone-100">
+                <button className="rounded-full px-4 py-2 font-bold text-white hover:bg-white/10">
                   Log out
                 </button>
               </form>
             </>
           ) : (
             <>
-              <Link href="/login" className="rounded-lg px-3 py-2 font-semibold text-stone-700 hover:bg-stone-100">
+              <Link href="/login" className="rounded-full px-4 py-2 font-bold text-white hover:bg-white/10">
                 Log in
               </Link>
-              <Link href="/signup" className="rounded-lg bg-red-700 px-3 py-2 font-semibold text-white hover:bg-red-800">
+              <Link href="/signup" className="rounded-full bg-gold px-4 py-2 font-extrabold text-night hover:bg-gold/90">
                 Sign up
               </Link>
             </>

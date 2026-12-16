@@ -36,16 +36,16 @@ export default async function WelcomePage() {
       subtitle="Your phone is verified. One last thing: please read how we keep Holiday Swap friendly and safe."
     >
       <section>
-        <h2 className="text-lg font-semibold text-stone-900">Community guidelines</h2>
-        <ul className="mt-2 list-disc space-y-2 pl-5 text-stone-700">
+        <h2 className="text-lg font-semibold text-ink">Community guidelines</h2>
+        <ul className="mt-2 list-disc space-y-2 pl-5 text-ink-soft">
           {GUIDELINES.map((g) => (
             <li key={g}>{g}</li>
           ))}
         </ul>
       </section>
       <section className="mt-6">
-        <h2 className="text-lg font-semibold text-stone-900">Safety tips</h2>
-        <ul className="mt-2 list-disc space-y-2 pl-5 text-stone-700">
+        <h2 className="text-lg font-semibold text-ink">Safety tips</h2>
+        <ul className="mt-2 list-disc space-y-2 pl-5 text-ink-soft">
           {SAFETY_TIPS.map((t) => (
             <li key={t}>{t}</li>
           ))}
