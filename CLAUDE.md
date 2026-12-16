@@ -1,7 +1,10 @@
-# Holiday Swap
+# The Season Swap
 
-A mobile-first web app where neighbors buy and sell used holiday decor locally. Beta is North
-Fulton only (cities in `src/lib/cities.ts`).
+A mobile-first web app where neighbors buy and sell used holiday decor locally. Address:
+https://theseasonswap.com (also holiday-swap-azure.vercel.app). The GitHub repo and Vercel
+project are still named holiday-swap; that is fine.
+Serves all of Fulton County for now (cities in `src/lib/cities.ts`); more areas may come later, so keep
+place names out of the brand.
 
 The owner is not a developer. Explain things in plain English, and any step they must do by
 hand (Supabase SQL Editor, Vercel settings) must be spelled out click by click.

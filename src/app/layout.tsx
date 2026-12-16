@@ -6,7 +6,7 @@ import SiteHeader from "@/components/SiteHeader";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Holiday Swap",
+  title: "The Season Swap",
   description:
     "Buy and sell used holiday decor with your neighbors in Fulton County.",
 };

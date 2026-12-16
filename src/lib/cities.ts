@@ -1,4 +1,4 @@
-// Holiday Swap serves all of Fulton County, Georgia.
+// The Season Swap serves all of Fulton County, Georgia.
 export const CITIES = [
   "Alpharetta",
   "Atlanta",

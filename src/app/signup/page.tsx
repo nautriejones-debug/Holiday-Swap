@@ -4,7 +4,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { AuthCard, NotConfigured, TextLink } from "@/components/ui";
 import SignupForm from "./SignupForm";
 
-export const metadata = { title: "Sign up · Holiday Swap" };
+export const metadata = { title: "Sign up · The Season Swap" };
 
 export default async function SignupPage() {
   if (!isSupabaseConfigured) return <NotConfigured />;
@@ -13,7 +13,7 @@ export default async function SignupPage() {
 
   return (
     <AuthCard
-      title="Join Holiday Swap"
+      title="Join The Season Swap"
       subtitle={
         <>
           Already have an account? <TextLink href="/login">Log in</TextLink>

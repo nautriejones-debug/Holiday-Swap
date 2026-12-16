@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Holiday Swap look ("Playful & festive"): night-sky navy, gold and coral on warm cream.
+/* The Season Swap look ("Playful & festive"): night-sky navy, gold and coral on warm cream.
    Fonts are loaded in layout.tsx: Fredoka for headings, Nunito for everything else. */
 @theme {
   --color-night: #1d1b3a;

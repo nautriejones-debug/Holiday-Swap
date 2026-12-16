@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Ship a finished Holiday Swap change - confirm checks pass, commit on a feature branch, push, and open a pull request with a plain-English summary and a checklist of manual Supabase/Vercel steps. Use when the user says ship, push, commit, open a PR, or "put it live".
+description: Ship a finished The Season Swap change - confirm checks pass, commit on a feature branch, push, and open a pull request with a plain-English summary and a checklist of manual Supabase/Vercel steps. Use when the user says ship, push, commit, open a PR, or "put it live".
 ---
 
 # Ship a change

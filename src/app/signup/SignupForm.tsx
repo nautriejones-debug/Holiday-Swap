@@ -82,7 +82,7 @@ export default function SignupForm() {
           className={inputClass}
         />
       </Field>
-      <Field label="City" hint="Holiday Swap is open to all of Fulton County.">
+      <Field label="City" hint="The Season Swap is open to all of Fulton County.">
         <select name="city" required defaultValue="" className={inputClass}>
           <option value="" disabled>
             Choose your city

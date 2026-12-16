@@ -1,4 +1,4 @@
-# Holiday Swap
+# The Season Swap
 
 A web app where neighbors buy and sell used holiday decor locally, across Fulton County, Georgia.
 

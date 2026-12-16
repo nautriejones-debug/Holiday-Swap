@@ -14,7 +14,7 @@ export default async function Home() {
     <main>
       <section className="bg-night px-4 pb-12 pt-8 text-center text-white">
         <div className="mx-auto flex max-w-xl flex-col items-center">
-          <ul className="flex flex-wrap justify-center gap-2" aria-label="Holidays on Holiday Swap">
+          <ul className="flex flex-wrap justify-center gap-2" aria-label="Holidays on The Season Swap">
             {HOLIDAYS.map((h) => (
               <li key={h.name} className={`rounded-full px-3 py-1 text-sm font-bold ${h.className}`}>
                 {h.name}

@@ -1,9 +1,9 @@
 ---
 name: new-page
-description: Build a new page, screen, form or feature in Holiday Swap following its existing patterns (server page + client form, requireMember, shared ui.tsx pieces, friendly errors, phone-first layout). Use whenever adding or substantially changing anything under src/app.
+description: Build a new page, screen, form or feature in The Season Swap following its existing patterns (server page + client form, requireMember, shared ui.tsx pieces, friendly errors, phone-first layout). Use whenever adding or substantially changing anything under src/app.
 ---
 
-# Build a page or feature in Holiday Swap
+# Build a page or feature in The Season Swap
 
 Read `CLAUDE.md` first. Then follow these steps.
 
@@ -23,7 +23,7 @@ import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { AuthCard, NotConfigured } from "@/components/ui";
 
-export const metadata = { title: "<Page name> · Holiday Swap" };
+export const metadata = { title: "<Page name> · The Season Swap" };
 
 export default async function Page() {
   if (!isSupabaseConfigured) return <NotConfigured />;
