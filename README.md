@@ -1,6 +1,6 @@
-# Holiday Swap
+# The Season Swap
 
-A web app where neighbors buy and sell used holiday decor locally, starting in North Fulton.
+A web app where neighbors buy and sell used holiday decor locally, across Fulton County, Georgia.
 
 Built with [Next.js](https://nextjs.org), hosted on [Vercel](https://vercel.com), with [Supabase](https://supabase.com) for accounts and data (coming in step 2).
 

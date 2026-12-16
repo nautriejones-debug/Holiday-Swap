@@ -1,6 +1,6 @@
 ---
 name: db-change
-description: Add or change Holiday Swap's Supabase database (tables, columns, row-level security policies, triggers, storage buckets) by writing the next numbered supabase/NN_*.sql file that the owner pastes into the SQL Editor. Use for any data model change.
+description: Add or change The Season Swap's Supabase database (tables, columns, row-level security policies, triggers, storage buckets) by writing the next numbered supabase/NN_*.sql file that the owner pastes into the SQL Editor. Use for any data model change.
 ---
 
 # Write a database step

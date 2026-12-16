@@ -4,7 +4,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { AuthCard, NotConfigured } from "@/components/ui";
 import AgreeButton from "./AgreeButton";
 
-export const metadata = { title: "Community guidelines · Holiday Swap" };
+export const metadata = { title: "Community guidelines · The Season Swap" };
 
 // Draft guidelines and safety tips. Step 9 of the build plan will polish these.
 const GUIDELINES = [
@@ -33,19 +33,19 @@ export default async function WelcomePage() {
   return (
     <AuthCard
       title={`Welcome, ${member.profile?.first_name || "neighbor"}!`}
-      subtitle="Your phone is verified. One last thing: please read how we keep Holiday Swap friendly and safe."
+      subtitle="Your phone is verified. One last thing: please read how we keep The Season Swap friendly and safe."
     >
       <section>
-        <h2 className="text-lg font-semibold text-stone-900">Community guidelines</h2>
-        <ul className="mt-2 list-disc space-y-2 pl-5 text-stone-700">
+        <h2 className="text-lg font-semibold text-ink">Community guidelines</h2>
+        <ul className="mt-2 list-disc space-y-2 pl-5 text-ink-soft">
           {GUIDELINES.map((g) => (
             <li key={g}>{g}</li>
           ))}
         </ul>
       </section>
       <section className="mt-6">
-        <h2 className="text-lg font-semibold text-stone-900">Safety tips</h2>
-        <ul className="mt-2 list-disc space-y-2 pl-5 text-stone-700">
+        <h2 className="text-lg font-semibold text-ink">Safety tips</h2>
+        <ul className="mt-2 list-disc space-y-2 pl-5 text-ink-soft">
           {SAFETY_TIPS.map((t) => (
             <li key={t}>{t}</li>
           ))}

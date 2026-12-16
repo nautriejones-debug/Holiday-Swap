@@ -66,7 +66,7 @@ export default function SignupForm() {
           <input name="last_name" required autoComplete="family-name" className={inputClass} />
         </Field>
       </div>
-      <p className="-mt-2 text-sm text-stone-500">
+      <p className="-mt-2 text-sm text-muted">
         Other members only see your first name.
       </p>
       <Field label="Email">
@@ -82,7 +82,7 @@ export default function SignupForm() {
           className={inputClass}
         />
       </Field>
-      <Field label="City" hint="Holiday Swap is open to North Fulton during the beta.">
+      <Field label="City" hint="The Season Swap is open to all of Fulton County.">
         <select name="city" required defaultValue="" className={inputClass}>
           <option value="" disabled>
             Choose your city
@@ -98,7 +98,7 @@ export default function SignupForm() {
       <button type="submit" disabled={busy} className={buttonClass}>
         {busy ? "Creating your account…" : "Continue"}
       </button>
-      <p className="text-center text-sm text-stone-500">
+      <p className="text-center text-sm text-muted">
         Next, we&apos;ll text you a code to verify your phone.
       </p>
     </form>

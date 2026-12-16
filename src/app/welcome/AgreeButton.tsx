@@ -30,12 +30,12 @@ export default function AgreeButton({ userId }: { userId: string }) {
 
   return (
     <div className="space-y-4">
-      <label className="flex items-start gap-3 text-stone-800">
+      <label className="flex items-start gap-3 text-ink">
         <input
           type="checkbox"
           checked={checked}
           onChange={(e) => setChecked(e.target.checked)}
-          className="mt-1 h-5 w-5 accent-red-700"
+          className="mt-1 h-5 w-5 accent-coral"
         />
         <span>I agree to the community guidelines and will follow the safety tips.</span>
       </label>

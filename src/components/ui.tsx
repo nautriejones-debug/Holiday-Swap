@@ -4,13 +4,13 @@ import Link from "next/link";
 // Inputs use 16px text so iPhones don't zoom in when you tap them.
 
 export const inputClass =
-  "mt-1 block w-full rounded-lg border border-stone-300 bg-white px-3 py-3 text-base shadow-sm focus:border-red-700 focus:outline-none focus:ring-2 focus:ring-red-700/30";
+  "mt-1 block w-full rounded-2xl border border-line bg-white px-4 py-3 text-base shadow-sm focus:border-coral focus:outline-none focus:ring-2 focus:ring-coral/30";
 
 export const buttonClass =
-  "inline-flex w-full items-center justify-center rounded-lg bg-red-700 px-4 py-3 text-base font-semibold text-white shadow-sm hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex w-full items-center justify-center rounded-full bg-coral px-5 py-3 text-base font-extrabold text-white shadow-sm hover:bg-coral-dark disabled:cursor-not-allowed disabled:opacity-60";
 
 export const secondaryButtonClass =
-  "inline-flex w-full items-center justify-center rounded-lg border border-stone-300 bg-white px-4 py-3 text-base font-semibold text-stone-800 hover:bg-stone-50 disabled:opacity-60";
+  "inline-flex w-full items-center justify-center rounded-full border border-line bg-white px-5 py-3 text-base font-bold text-ink hover:bg-cream-dark disabled:opacity-60";
 
 export function AuthCard({
   title,
@@ -23,8 +23,8 @@ export function AuthCard({
 }) {
   return (
     <main className="mx-auto w-full max-w-md px-4 py-8">
-      <h1 className="text-2xl font-bold text-stone-900">{title}</h1>
-      {subtitle && <p className="mt-2 text-stone-600">{subtitle}</p>}
+      <h1 className="text-3xl font-semibold text-ink">{title}</h1>
+      {subtitle && <p className="mt-2 text-ink-soft">{subtitle}</p>}
       <div className="mt-6">{children}</div>
     </main>
   );
@@ -41,9 +41,9 @@ export function Field({
 }) {
   return (
     <label className="block">
-      <span className="text-sm font-medium text-stone-800">{label}</span>
+      <span className="text-sm font-medium text-ink">{label}</span>
       {children}
-      {hint && <span className="mt-1 block text-sm text-stone-500">{hint}</span>}
+      {hint && <span className="mt-1 block text-sm text-muted">{hint}</span>}
     </label>
   );
 }
@@ -51,7 +51,7 @@ export function Field({
 export function ErrorMessage({ message }: { message: string | null }) {
   if (!message) return null;
   return (
-    <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">
+    <p role="alert" className="rounded-2xl bg-red-50 px-3 py-2 text-sm text-red-800">
       {message}
     </p>
   );
@@ -60,7 +60,7 @@ export function ErrorMessage({ message }: { message: string | null }) {
 export function SuccessMessage({ message }: { message: string | null }) {
   if (!message) return null;
   return (
-    <p role="status" className="rounded-lg bg-green-50 px-3 py-2 text-sm text-green-900">
+    <p role="status" className="rounded-2xl bg-green-50 px-3 py-2 text-sm text-green-900">
       {message}
     </p>
   );
@@ -68,7 +68,7 @@ export function SuccessMessage({ message }: { message: string | null }) {
 
 export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="font-semibold text-red-700 underline underline-offset-2">
+    <Link href={href} className="font-bold text-coral underline underline-offset-2">
       {children}
     </Link>
   );
@@ -77,7 +77,7 @@ export function TextLink({ href, children }: { href: string; children: React.Rea
 export function NotConfigured() {
   return (
     <AuthCard title="Almost ready">
-      <p className="text-stone-700">
+      <p className="text-ink-soft">
         Accounts aren&apos;t switched on yet. The Supabase settings still need to be added in
         Vercel.
       </p>

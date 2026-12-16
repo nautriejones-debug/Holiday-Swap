@@ -4,7 +4,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { AuthCard, NotConfigured, TextLink } from "@/components/ui";
 import LoginForm from "./LoginForm";
 
-export const metadata = { title: "Log in · Holiday Swap" };
+export const metadata = { title: "Log in · The Season Swap" };
 
 export default async function LoginPage() {
   if (!isSupabaseConfigured) return <NotConfigured />;

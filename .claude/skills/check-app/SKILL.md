@@ -1,6 +1,6 @@
 ---
 name: check-app
-description: Verify a Holiday Swap change actually works - run lint and a production build, start the dev server, and take phone-width screenshots of the changed pages with Playwright. Use after any code change and before shipping.
+description: Verify a Season Swap change actually works - run lint and a production build, start the dev server, and take phone-width screenshots of the changed pages with Playwright. Use after any code change and before shipping.
 ---
 
 # Check the app

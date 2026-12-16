@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Ship a finished Holiday Swap change - confirm checks pass, commit on a feature branch, push, and open a pull request with a plain-English summary and a checklist of manual Supabase/Vercel steps. Use when the user says ship, push, commit, open a PR, or "put it live".
+description: Ship a finished The Season Swap change - confirm checks pass, commit on a feature branch, push, and open a pull request with a plain-English summary and a checklist of manual Supabase/Vercel steps. Use when the user says ship, push, commit, open a PR, or "put it live".
 ---
 
 # Ship a change
@@ -13,8 +13,11 @@ description: Ship a finished Holiday Swap change - confirm checks pass, commit o
 
 ## 2. Branch
 
-Never commit straight to `main`. If on `main`, create `feature/<short-name>`. If the session
-already has a designated `claude/...` branch, use that.
+This repo's default branch is `claude/holiday-decor-marketplace-tygd3b` (there is no `main`), and
+Vercel publishes it to the live site. Never commit straight to it: create `feature/<short-name>`
+from it, push that, and open the PR against the default branch. Vercel builds a preview link for
+the PR so the owner can try it first. Check the default with
+`gh api repos/nautriejones-debug/Holiday-Swap --jq .default_branch`.
 
 ## 3. Commit
 
@@ -29,7 +32,9 @@ already has a designated `claude/...` branch, use that.
 
 ## 5. Pull request
 
-Use `gh pr create`. Body sections:
+Use the REST API (`gh pr create` needs GraphQL, which is blocked here):
+`gh api repos/nautriejones-debug/Holiday-Swap/pulls -f title=... -f head=<branch> -f base=<default branch> -f body=...`.
+Body sections:
 
 ```markdown
 ## What's new
@@ -46,5 +51,5 @@ Use `gh pr create`. Body sections:
 
 ## 6. Tell the user
 
-Give the PR link and repeat the manual steps in chat, in order. Vercel deploys `main`
-automatically once the PR is merged.
+Give the PR link and repeat the manual steps in chat, in order. Vercel deploys the default
+branch automatically once the PR is merged.

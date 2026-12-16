@@ -4,7 +4,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { AuthCard, NotConfigured } from "@/components/ui";
 import VerifyPhoneForm from "./VerifyPhoneForm";
 
-export const metadata = { title: "Verify your phone · Holiday Swap" };
+export const metadata = { title: "Verify your phone · The Season Swap" };
 
 export default async function VerifyPhonePage() {
   if (!isSupabaseConfigured) return <NotConfigured />;

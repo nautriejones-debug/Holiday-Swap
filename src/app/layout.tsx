@@ -6,15 +6,15 @@ import SiteHeader from "@/components/SiteHeader";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Holiday Swap",
+  title: "The Season Swap",
   description:
-    "Buy and sell used holiday decor with your neighbors in North Fulton.",
+    "Buy and sell used holiday decor with your neighbors in Fulton County.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#b91c1c",
+  themeColor: "#1d1b3a",
 };
 
 export default function RootLayout({
@@ -24,6 +24,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* Fredoka (headings) and Nunito (text), from Google Fonts. */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* The lint rule below is for the old pages/ router; this root layout covers every page. */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+        />
+      </head>
       <body className="antialiased">
         <SiteHeader />
         {children}
