@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
+import FeedbackButton from "@/components/FeedbackButton";
+import { getMember, nextSignupStep } from "@/lib/auth";
 
 // Every page depends on who is logged in, so never serve a cached copy.
 export const dynamic = "force-dynamic";
@@ -17,11 +19,15 @@ export const viewport: Viewport = {
   themeColor: "#1d1b3a",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Only members who finished signing up see the Feedback button.
+  const member = await getMember();
+  const showFeedback = !!member && !nextSignupStep(member);
+
   return (
     <html lang="en">
       <head>
@@ -37,7 +43,9 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <SiteHeader />
-        {children}
+        {/* Extra space at the bottom so the Feedback button never covers the last thing on a page. */}
+        <div className={showFeedback ? "pb-20" : undefined}>{children}</div>
+        {showFeedback && <FeedbackButton />}
       </body>
     </html>
   );
