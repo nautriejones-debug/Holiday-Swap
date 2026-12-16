@@ -7,7 +7,7 @@ import { CITIES } from "@/lib/cities";
 import { friendlyError } from "@/lib/errors";
 import { buttonClass, ErrorMessage, Field, inputClass, SuccessMessage } from "@/components/ui";
 
-export default function SignupForm() {
+export default function SignupForm({ inviteRequired }: { inviteRequired: boolean }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -22,6 +22,7 @@ export default function SignupForm() {
     const email = String(form.get("email")).trim();
     const password = String(form.get("password"));
     const city = String(form.get("city"));
+    const inviteCode = String(form.get("invite_code") ?? "").trim().toUpperCase();
 
     if (password.length < 8) {
       setError("Please choose a password with at least 8 characters.");
@@ -30,12 +31,23 @@ export default function SignupForm() {
 
     setBusy(true);
     const supabase = createClient();
+
+    // Check the invite code first so a typo gets a clear message.
+    // The database checks it again when the account is created.
+    if (inviteRequired) {
+      const { data: ok } = await supabase.rpc("invite_code_ok", { code: inviteCode });
+      if (!ok) {
+        setBusy(false);
+        setError("That invite code didn't work. Check the spelling, or ask the neighbor who invited you.");
+        return;
+      }
+    }
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         // Last name stays private; only first name and city are shown to other members.
-        data: { first_name: firstName, last_name: lastName, city },
+        data: { first_name: firstName, last_name: lastName, city, invite_code: inviteCode },
         emailRedirectTo: `${window.location.origin}/auth/callback?next=/verify-phone`,
       },
     });
@@ -58,6 +70,18 @@ export default function SignupForm() {
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
+      {inviteRequired && (
+        <Field label="Invite code" hint="We're starting small. Ask the neighbor who invited you for the code.">
+          <input
+            name="invite_code"
+            required
+            autoCapitalize="characters"
+            autoComplete="off"
+            spellCheck={false}
+            className={`${inputClass} uppercase tracking-wider`}
+          />
+        </Field>
+      )}
       <div className="grid grid-cols-2 gap-3">
         <Field label="First name">
           <input name="first_name" required autoComplete="given-name" className={inputClass} />
