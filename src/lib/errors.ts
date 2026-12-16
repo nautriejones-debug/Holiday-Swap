@@ -13,6 +13,8 @@ export function friendlyError(message: string | undefined): string {
     return "That code didn't work or has expired. Request a new one and try again.";
   if (m.includes("password") && (m.includes("at least") || m.includes("characters") || m.includes("weak")))
     return "Please choose a longer password (at least 8 characters).";
+  if (m.includes("invite code") || m.includes("database error saving new user"))
+    return "That invite code didn't work. Check the spelling, or ask the neighbor who invited you.";
   if (m.includes("too many new conversations"))
     return "You've started a lot of chats today. Please try again tomorrow.";
   if (m.includes("too many messages"))
