@@ -13,14 +13,20 @@ export default async function SiteHeader() {
         <nav className="flex shrink-0 items-center gap-1 text-sm sm:gap-2">
           {member ? (
             <>
-              <span className="hidden text-white/80 sm:inline">
-                Hi, {member.profile?.first_name || "neighbor"}
-              </span>
-              <form action="/auth/signout" method="post">
-                <button className="whitespace-nowrap rounded-full px-3 py-2.5 font-bold text-white hover:bg-white/10">
-                  Log out
-                </button>
-              </form>
+              <Link href="/listings" className="whitespace-nowrap rounded-full px-3 py-2.5 font-bold text-white hover:bg-white/10">
+                Browse
+              </Link>
+              <Link href="/listings/new" className="whitespace-nowrap rounded-full bg-gold px-4 py-2.5 font-extrabold text-night hover:bg-gold/90">
+                Sell
+              </Link>
+              {/* My listings, which also holds Log out. */}
+              <Link
+                href="/listings/mine"
+                aria-label={`My listings and account, ${member.profile?.first_name || "neighbor"}`}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 font-extrabold text-white hover:bg-white/25"
+              >
+                {(member.profile?.first_name || "N").charAt(0).toUpperCase()}
+              </Link>
             </>
           ) : (
             <>

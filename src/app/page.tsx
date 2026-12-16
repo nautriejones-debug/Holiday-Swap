@@ -57,10 +57,14 @@ export default async function Home() {
                 </span>
               )}
             </p>
-            <p className="mt-2 text-ink-soft">
-              Listings are coming soon. You&apos;ll be able to post and browse decor in{" "}
-              {member.profile?.city || "Fulton County"} shortly.
-            </p>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <Link href="/listings" className="rounded-full bg-night px-4 py-3 text-center font-extrabold text-white">
+                Browse
+              </Link>
+              <Link href="/listings/new" className="rounded-full bg-coral px-4 py-3 text-center font-extrabold text-white">
+                Sell an item
+              </Link>
+            </div>
           </div>
         ) : (
           <ol className="grid gap-3 text-left sm:grid-cols-3">
