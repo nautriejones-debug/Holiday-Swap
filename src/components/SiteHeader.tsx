@@ -45,10 +45,10 @@ export default async function SiteHeader() {
                   </span>
                 )}
               </Link>
-              {/* My listings, which also holds Log out. */}
+              {/* My profile, which also links to My listings and Log out. */}
               <Link
-                href="/listings/mine"
-                aria-label={`My listings and account, ${member.profile?.first_name || "neighbor"}`}
+                href="/account"
+                aria-label={`My profile, ${member.profile?.first_name || "neighbor"}`}
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 font-extrabold text-white hover:bg-white/25"
               >
                 {(member.profile?.first_name || "N").charAt(0).toUpperCase()}
