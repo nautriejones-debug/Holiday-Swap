@@ -13,6 +13,10 @@ export function friendlyError(message: string | undefined): string {
     return "That code didn't work or has expired. Request a new one and try again.";
   if (m.includes("password") && (m.includes("at least") || m.includes("characters") || m.includes("weak")))
     return "Please choose a longer password (at least 8 characters).";
+  if (m.includes("too many new conversations"))
+    return "You've started a lot of chats today. Please try again tomorrow.";
+  if (m.includes("too many messages"))
+    return "You're sending messages very fast. Please wait a minute and try again.";
   if (m.includes("rate limit") || m.includes("too many") || m.includes("security purposes"))
     return "Too many tries in a short time. Please wait a minute and try again.";
   if (m.includes("sms") || m.includes("twilio") || m.includes("phone provider"))

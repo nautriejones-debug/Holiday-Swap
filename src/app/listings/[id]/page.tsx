@@ -6,6 +6,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { category, formatPrice, LISTING_COLUMNS, photoUrl, STATUSES, timeAgo, type Listing } from "@/lib/listings";
 import { NotConfigured } from "@/components/ui";
 import SellerControls from "./SellerControls";
+import MessageButton from "./MessageButton";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -94,12 +95,17 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
         {isSeller ? (
           <SellerControls id={listing.id} status={listing.status} photos={listing.photos} />
         ) : (
-          <div>
-            <button disabled className="w-full rounded-full bg-coral px-5 py-3 text-base font-extrabold text-white opacity-60">
-              Message {sellerName}
-            </button>
-            <p className="mt-2 text-center text-sm text-muted">Messaging is coming soon.</p>
-          </div>
+          listing.status === "sold" ? (
+            <p className="rounded-2xl bg-cream-dark px-5 py-3 text-center font-bold text-ink-soft">
+              This item is sold. Already chatting? Find it in{" "}
+              <Link href="/messages" className="text-coral underline underline-offset-2">
+                Messages
+              </Link>
+              .
+            </p>
+          ) : (
+            <MessageButton listingId={listing.id} sellerName={sellerName} />
+          )
         )}
 
         <p className="text-center">
